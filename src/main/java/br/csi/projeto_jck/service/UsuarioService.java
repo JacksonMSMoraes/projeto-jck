@@ -17,12 +17,8 @@ public class UsuarioService {
         this.repository.save(usuario);
     }
 
-    public void excluir(Long id) {
+    public void deletar(Long id) {
         this.repository.deleteById(id);
     }
-
-    
-
-
 
 }
