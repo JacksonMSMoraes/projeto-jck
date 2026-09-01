@@ -1,5 +1,6 @@
 package br.csi.projeto_jck.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,13 +24,15 @@ import java.util.UUID;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Exercicio {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @UuidGenerator
     private UUID uuid;
     @NonNull
     private String nome;
     @NonNull
+    @Column(name = "grupomuscular")
     private String grupoMuscular;
     private String descricao;
 }

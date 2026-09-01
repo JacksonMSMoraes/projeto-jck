@@ -19,7 +19,7 @@ public class ExercicioService {
         this.repository.save(exercicio);
     }
 
-    public void excluir(Long id) {
+    public void deletar(Long id) {
         this.repository.deleteById(id);
     }
 
