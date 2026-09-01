@@ -19,7 +19,7 @@ public class AlunoService {
         this.repository.save(aluno);
     }
 
-    public void excluir(Long id) {
+    public void deletar(Long id) {
         this.repository.deleteById(id);
     }
 
