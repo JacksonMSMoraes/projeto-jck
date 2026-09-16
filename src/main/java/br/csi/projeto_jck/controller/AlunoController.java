@@ -24,7 +24,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/aluno")
-@Tag(name = "Alunos", description = "Path relacionado a operações de alunos")
+@Tag(name = "Aluno", description = "Path relacionado a operações de aluno")
 public class AlunoController {
 
     private AlunoService service;
@@ -32,8 +32,8 @@ public class AlunoController {
         this.service = service;
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/aluno/inserir
-    @PostMapping("/inserir")
+    //Testar -> http://localhost:8080/projeto-jck/aluno/salvar
+    @PostMapping("/salvar")
     @Operation(summary = "Criar um novo aluno", description = "Cria um novo aluno e o adiciona à lista")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Aluno criado com sucesso",
@@ -43,8 +43,8 @@ public class AlunoController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public void inserir(@RequestBody Aluno aluno) {
-        this.service.inserir(aluno);
+    public void salvar(@RequestBody Aluno aluno) {
+        this.service.salvar(aluno);
     }
 
     //Testar -> http://localhost:8080/projeto-jck/aluno/listar

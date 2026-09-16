@@ -31,9 +31,7 @@ public class Aluno {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @UuidGenerator
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(unique = true, updatable = false)
+    @Column(unique = true, nullable = false, updatable = false)
     @Schema(description = "UUID público do aluno", example = "edddd513-9ecd-45ac-8387-16256eae723a")
     private UUID uuid;
 
@@ -58,11 +56,11 @@ public class Aluno {
 
     @NonNull
     @Column(nullable = false)
-    @Schema(description = "Peso do aluno", example = "80,0")
+    @Schema(description = "Peso do aluno", example = "80.0")
     private Float peso;
 
     @NonNull
     @Column(nullable = false)
-    @Schema(description = "Atura do aluno", example = "1,80")
+    @Schema(description = "Atura do aluno", example = "1.80")
     private Float altura;
 }

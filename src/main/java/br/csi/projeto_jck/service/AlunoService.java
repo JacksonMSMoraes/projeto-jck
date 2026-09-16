@@ -16,7 +16,8 @@ public class AlunoService {
         this.repository = repository;
     }
 
-    public void inserir(Aluno aluno) {
+    public void salvar(Aluno aluno) {
+        aluno.setUuid(UUID.randomUUID());
         this.repository.save(aluno);
     }
 
@@ -25,15 +26,15 @@ public class AlunoService {
         this.repository.delete(aluno);
     }
 
-    public void atualizar(Aluno atualizar) {
-        Aluno aluno = this.repository.getReferenceById(atualizar.getId());
-        aluno.setNome(atualizar.getNome());
-        aluno.setEmail(atualizar.getEmail());
-        aluno.setTelefone(atualizar.getTelefone());
-        aluno.setDataNascimento(atualizar.getDataNascimento());
-        aluno.setPeso(atualizar.getPeso());
-        aluno.setAltura(atualizar.getAltura());
-        this.repository.save(aluno);
+    public void atualizar(Aluno aluno) {
+        Aluno alunoAtualizado = getAluno(aluno.getUuid());
+        alunoAtualizado.setNome(aluno.getNome());
+        alunoAtualizado.setEmail(aluno.getEmail());
+        alunoAtualizado.setTelefone(aluno.getTelefone());
+        alunoAtualizado.setDataNascimento(aluno.getDataNascimento());
+        alunoAtualizado.setPeso(aluno.getPeso());
+        alunoAtualizado.setAltura(aluno.getAltura());
+        this.repository.save(alunoAtualizado);
     }
 
     public List<Aluno> listar() {
