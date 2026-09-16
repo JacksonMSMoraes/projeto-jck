@@ -2,6 +2,12 @@ package br.csi.projeto_jck.controller;
 
 import br.csi.projeto_jck.model.Exercicio;
 import br.csi.projeto_jck.service.ExercicioService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/exercicio")
+@Tag(name = "Exercício", description = "Path relacionado a operações de Exercício")
 public class ExercicioController {
 
     private ExercicioService service;
@@ -22,26 +29,49 @@ public class ExercicioController {
         this.service = service;
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/exercicio/inserir
-    @PostMapping("/inserir")
-    public void inserir(@RequestBody Exercicio exercicio) {
-        this.service.inserir(exercicio);
+    //Testar -> http://localhost:8080/projeto-jck/exercicio/salvar
+    @PostMapping("/salvar")
+    @Operation(summary = "Criar um novo exercício", description = "Cria um novo exercício e o adiciona à lista")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Exercício criado com sucesso",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Exercicio.class)
+                    )
+            ),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
+    })
+    public void salvar(@RequestBody Exercicio exercicio) {
+        this.service.salvar(exercicio);
     }
 
     //Testar -> http://localhost:8080/projeto-jck/exercicio/listar
     @GetMapping("/listar")
+    @Operation(summary = "Listar todos exercício", description = "Retorna a lista completa de exercícios cadastrados")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
+    })
     public List<Exercicio> listar() {
         return this.service.listar();
     }
 
     //Testar -> http://localhost:8080/projeto-jck/exercicio/atualizar
     @PutMapping("/atualizar")
+    @Operation(summary = "Atualizar um exercício", description = "Atualiza um exercício existente")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Exercício atualizado com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
+    })
     public void atualizar(@RequestBody Exercicio exercicio) {
         this.service.atualizar(exercicio);
     }
 
     //Testar -> http://localhost:8080/projeto-jck/exercicio/4
     @DeleteMapping("/{id}")
+    @Operation(summary = "Deletar um exercício", description = "Remove um exercício cadastrado pelo UUID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Exercício deletado com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
+    })
     public void deletar(@PathVariable Long id) {
         this.service.deletar(id);
     }

@@ -15,7 +15,7 @@ public class ExercicioService {
         this.repository = repository;
     }
 
-    public void inserir(Exercicio exercicio) {
+    public void salvar(Exercicio exercicio) {
         this.repository.save(exercicio);
     }
 

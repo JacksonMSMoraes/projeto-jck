@@ -46,6 +46,7 @@ public class Aluno {
     private String email;
 
     @NonNull
+    @Column(nullable = false)
     @Schema(description = "Telefone do aluno", example = "(99)99999-9999")
     private String telefone;
 
