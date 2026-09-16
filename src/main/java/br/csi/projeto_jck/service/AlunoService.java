@@ -22,8 +22,7 @@ public class AlunoService {
     }
 
     public void deletar(UUID uuid) {
-        Aluno aluno = getAluno(uuid);
-        this.repository.delete(aluno);
+        this.repository.delete(getAluno(uuid));
     }
 
     public void atualizar(Aluno aluno) {
@@ -42,6 +41,6 @@ public class AlunoService {
     }
 
     public Aluno getAluno(UUID uuid) {
-        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+        return this.repository.findByUuid(uuid).get();
     }
 }

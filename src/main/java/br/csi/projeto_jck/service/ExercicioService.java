@@ -5,6 +5,7 @@ import br.csi.projeto_jck.model.ExercicioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ExercicioService {
@@ -16,26 +17,27 @@ public class ExercicioService {
     }
 
     public void salvar(Exercicio exercicio) {
+        exercicio.setUuid(UUID.randomUUID());
         this.repository.save(exercicio);
     }
 
-    public void deletar(Long id) {
-        this.repository.deleteById(id);
+    public void deletar(UUID uuid) {
+        this.repository.delete(getExercicio(uuid));
     }
 
-    public void atualizar(Exercicio atualizar) {
-        Exercicio exercicio = this.repository.getReferenceById(atualizar.getId());
-        exercicio.setNome(atualizar.getNome());
-        exercicio.setGrupoMuscular(atualizar.getGrupoMuscular());
-        exercicio.setDescricao(atualizar.getDescricao());
-        this.repository.save(exercicio);
+    public void atualizar(Exercicio exercicio) {
+        Exercicio exercicioAtualizado = getExercicio(exercicio.getUuid());
+        exercicioAtualizado.setNome(exercicio.getNome());
+        exercicioAtualizado.setGrupoMuscular(exercicio.getGrupoMuscular());
+        exercicioAtualizado.setDescricao(exercicio.getDescricao());
+        this.repository.save(exercicioAtualizado);
     }
 
     public List<Exercicio> listar() {
         return this.repository.findAll();
     }
 
-    public Exercicio getExercicio(Long id) {
-        return this.repository.findById(id).get();
+    public Exercicio getExercicio(UUID uuid) {
+        return this.repository.findByUuid(uuid).get();
     }
 }

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/exercicio")
@@ -66,13 +67,13 @@ public class ExercicioController {
     }
 
     //Testar -> http://localhost:8080/projeto-jck/exercicio/4
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um exercício", description = "Remove um exercício cadastrado pelo UUID")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Exercício deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
     })
-    public void deletar(@PathVariable Long id) {
-        this.service.deletar(id);
+    public void deletar(@PathVariable UUID uuid) {
+        this.service.deletar(uuid);
     }
 }
