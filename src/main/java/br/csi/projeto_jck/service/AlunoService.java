@@ -5,6 +5,7 @@ import br.csi.projeto_jck.model.AlunoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class AlunoService {
@@ -19,8 +20,9 @@ public class AlunoService {
         this.repository.save(aluno);
     }
 
-    public void deletar(Long id) {
-        this.repository.deleteById(id);
+    public void deletar(UUID uuid) {
+        Aluno aluno = getAluno(uuid);
+        this.repository.delete(aluno);
     }
 
     public void atualizar(Aluno atualizar) {
@@ -38,7 +40,7 @@ public class AlunoService {
         return this.repository.findAll();
     }
 
-    public Aluno getAluno(Long id) {
-        return this.repository.findById(id).get();
+    public Aluno getAluno(UUID uuid) {
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
     }
 }
