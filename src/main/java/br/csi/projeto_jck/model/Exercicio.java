@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,12 +35,12 @@ public class Exercicio {
     @Schema(description = "UUID público do exercício", example = "edddd513-9ecd-45ac-8387-16256eae723b")
     private UUID uuid;
 
-    @NonNull
+    @NotBlank
     @Column(nullable = false)
     @Schema(description = "Nome do exercício", example = "Agachamento livre")
     private String nome;
 
-    @NonNull
+    @NotBlank
     @Column(name = "grupomuscular", nullable = false)
     @Schema(description = "Grupo muscular principal trabalhado pelo exercício", example = "Posteriores de coxa")
     private String grupoMuscular;
