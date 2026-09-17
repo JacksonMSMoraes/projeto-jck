@@ -20,7 +20,7 @@ public class UsuarioService {
     }
 
     public void deletar(UUID uuid) {
-        this.repository.deleteByUuid(uuid);
+        this.repository.delete(getUsuario(uuid));
     }
 
     public void atualizar(Usuario usuario) {
