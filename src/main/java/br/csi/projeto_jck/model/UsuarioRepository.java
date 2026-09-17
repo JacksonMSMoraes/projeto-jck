@@ -9,5 +9,4 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByUuid(UUID uuid);
 
-    void deleteByUuid(UUID uuid);
 }
