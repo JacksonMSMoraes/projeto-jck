@@ -10,6 +10,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.Table;
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +21,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -35,6 +40,7 @@ public class AlunoController {
     //Testar -> http://localhost:8080/projeto-jck/aluno/salvar
     @PostMapping("/salvar")
     @Operation(summary = "Criar um novo aluno", description = "Cria um novo aluno e o adiciona à lista")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Aluno criado com sucesso",
                     content = @Content(mediaType = "application/json",
@@ -43,8 +49,10 @@ public class AlunoController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public void salvar(@RequestBody Aluno aluno) {
+    public ResponseEntity salvar(@RequestBody @Valid Aluno aluno, UriComponentsBuilder uriBuilder) {
         this.service.salvar(aluno);
+        URI uri = uriBuilder.path("/aluno/{id}").buildAndExpand(aluno.getId()).toUri();
+        return ResponseEntity.created(uri).body(aluno);
     }
 
     //Testar -> http://localhost:8080/projeto-jck/aluno/listar
@@ -64,8 +72,9 @@ public class AlunoController {
             @ApiResponse(responseCode = "200", description = "Aluno atualizado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)
     })
-    public void atualizar(@RequestBody Aluno aluno) {
+    public ResponseEntity atualizar(@RequestBody Aluno aluno) {
         this.service.atualizar(aluno);
+        return ResponseEntity.ok(aluno);
     }
 
     //Testar -> http://localhost:8080/projeto-jck/aluno/1
@@ -75,7 +84,8 @@ public class AlunoController {
             @ApiResponse(responseCode = "204", description = "Aluno deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)
     })
-    public void deletar(@PathVariable UUID uuid) {
+    public ResponseEntity deletar(@PathVariable UUID uuid) {
         this.service.deletar(uuid);
+        return ResponseEntity.noContent().build();
     }
 }
