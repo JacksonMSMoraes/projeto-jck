@@ -68,11 +68,13 @@ public class AlunoController {
     //Testar -> http://localhost:8080/projeto-jck/aluno/atualizar
     @PutMapping("/atualizar")
     @Operation(summary = "Atualizar um aluno", description = "Atualiza um aluno existente")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Aluno atualizado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody Aluno aluno) {
+    public ResponseEntity atualizar(@RequestBody @Valid Aluno aluno) {
         this.service.atualizar(aluno);
         return ResponseEntity.ok(aluno);
     }
@@ -80,6 +82,7 @@ public class AlunoController {
     //Testar -> http://localhost:8080/projeto-jck/aluno/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um aluno", description = "Remove um aluno cadastrado pelo UUID")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Aluno deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)

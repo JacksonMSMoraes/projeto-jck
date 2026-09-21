@@ -5,6 +5,7 @@ import br.csi.projeto_jck.model.AlunoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
@@ -41,6 +42,6 @@ public class AlunoService {
     }
 
     public Aluno getAluno(UUID uuid) {
-        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new NoSuchElementException("Aluno não encontrado"));
     }
 }

@@ -5,6 +5,7 @@ import br.csi.projeto_jck.model.ExercicioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
@@ -38,6 +39,6 @@ public class ExercicioService {
     }
 
     public Exercicio getExercicio(UUID uuid) {
-        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Exercício não encontrado"));
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new NoSuchElementException("Exercício não encontrado"));
     }
 }

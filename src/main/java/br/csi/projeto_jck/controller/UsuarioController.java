@@ -57,9 +57,10 @@ public class UsuarioController {
     @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Usuário atualizado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody Usuario usuario) {
+    public ResponseEntity atualizar(@RequestBody @Valid Usuario usuario) {
         this.service.atualizar(usuario);
         return ResponseEntity.ok(usuario);
     }
@@ -67,6 +68,7 @@ public class UsuarioController {
     //Testar -> http://localhost:8080/projeto-jck/usuario/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um usuário", description = "Remove um usuário cadastrado pelo UUID")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Usuário deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
