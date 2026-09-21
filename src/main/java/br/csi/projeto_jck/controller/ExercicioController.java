@@ -69,16 +69,18 @@ public class ExercicioController {
     @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Exercício atualizado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody Exercicio exercicio) {
+    public ResponseEntity atualizar(@RequestBody @Valid Exercicio exercicio) {
         this.service.atualizar(exercicio);
         return ResponseEntity.ok(exercicio);
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/exercicio/4
+    //Testar -> http://localhost:8080/projeto-jck/exercicio/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um exercício", description = "Remove um exercício cadastrado pelo UUID")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Exercício deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)

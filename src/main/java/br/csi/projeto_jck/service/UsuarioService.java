@@ -4,6 +4,7 @@ import br.csi.projeto_jck.model.Usuario;
 import br.csi.projeto_jck.model.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
@@ -16,6 +17,7 @@ public class UsuarioService {
     }
 
     public void cadastrar(Usuario usuario) {
+        usuario.setUuid(UUID.randomUUID());
         this.repository.save(usuario);
     }
 
@@ -32,6 +34,6 @@ public class UsuarioService {
     }
 
     public Usuario getUsuario(UUID uuid) {
-        return this.repository.findByUuid(uuid).get();
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
     }
 }

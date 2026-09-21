@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
-import java.util.Objects;
 import java.util.UUID;
 
 @RestController
@@ -34,6 +33,7 @@ public class UsuarioController {
         this.service = service;
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/cadastrar
     @PostMapping("/cadastrar")
     @Operation(summary = "Cadastrar um novo usuário", description = "Cadastro de um novo usuário")
     @Transactional
@@ -51,20 +51,24 @@ public class UsuarioController {
         return ResponseEntity.created(uri).body(usuario);
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/atualizar
     @PutMapping("/atualizar")
     @Operation(summary = "Atualizar um usuário", description = "Atualiza um usuário existente")
     @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Usuário atualizado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody Usuario usuario) {
+    public ResponseEntity atualizar(@RequestBody @Valid Usuario usuario) {
         this.service.atualizar(usuario);
         return ResponseEntity.ok(usuario);
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um usuário", description = "Remove um usuário cadastrado pelo UUID")
+    @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Usuário deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
