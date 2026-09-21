@@ -1,11 +1,13 @@
 package br.csi.projeto_jck.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -18,10 +20,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table
+@Table(name = "usuario")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -54,4 +57,8 @@ public class Usuario {
     @Column(nullable = false)
     @Schema(description = "Senha do usuário", example = "senha@123")
     private String senha;
+
+    @OneToMany(mappedBy = "usuario")
+    @JsonIgnore
+    private List<Aluno> alunos;
 }
