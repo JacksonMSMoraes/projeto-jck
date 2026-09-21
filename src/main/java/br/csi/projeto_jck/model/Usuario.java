@@ -26,30 +26,31 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@RequiredArgsConstructor
 @Schema(description = "Entidade que representa um usuário no sistema")
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @UuidGenerator
     @Column(unique = true, nullable = false, updatable = false)
     @Schema(description = "UUID público do usuário", example = "edddd513-9ecd-45ac-8387-16256eae723d")
     private UUID uuid;
 
-    @NotBlank
+    @NotBlank(message = "Nome é obrigatório")
+    @Size(min = 3, max = 50, message = "Nome deve ter entre 3 e 50 caracteres")
     @Column(nullable = false)
     @Schema(description = "Nome do usuário", example = "Lucas")
     private String nome;
 
-    @NotBlank
+    @NotBlank(message = "Email é obrigatório")
     @Email(message = "Email inválido")
     @Column(nullable = false, unique = true)
     @Schema(description = "Email do usuário", example = "lucas@gmail.com")
     private String email;
 
-    @NotBlank
-    @Size(min = 0, max = 50)
+    @NotBlank(message = "Senha é obrigatória")
+    @Size(min = 8, max = 50, message = "A senha deve ter entre 8 e 50 caracteres")
     @Column(nullable = false)
     @Schema(description = "Senha do usuário", example = "senha@123")
     private String senha;

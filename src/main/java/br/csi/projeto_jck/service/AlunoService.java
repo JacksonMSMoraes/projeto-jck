@@ -41,6 +41,6 @@ public class AlunoService {
     }
 
     public Aluno getAluno(UUID uuid) {
-        return this.repository.findByUuid(uuid).get();
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
     }
 }

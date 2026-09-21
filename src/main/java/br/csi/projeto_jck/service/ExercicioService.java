@@ -38,6 +38,6 @@ public class ExercicioService {
     }
 
     public Exercicio getExercicio(UUID uuid) {
-        return this.repository.findByUuid(uuid).get();
+        return this.repository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Exercício não encontrado"));
     }
 }

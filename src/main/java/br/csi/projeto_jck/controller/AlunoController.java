@@ -77,7 +77,7 @@ public class AlunoController {
         return ResponseEntity.ok(aluno);
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/aluno/1
+    //Testar -> http://localhost:8080/projeto-jck/aluno/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um aluno", description = "Remove um aluno cadastrado pelo UUID")
     @ApiResponses(value = {

@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
-import java.util.Objects;
 import java.util.UUID;
 
 @RestController
@@ -34,6 +33,7 @@ public class UsuarioController {
         this.service = service;
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/cadastrar
     @PostMapping("/cadastrar")
     @Operation(summary = "Cadastrar um novo usuário", description = "Cadastro de um novo usuário")
     @Transactional
@@ -51,6 +51,7 @@ public class UsuarioController {
         return ResponseEntity.created(uri).body(usuario);
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/atualizar
     @PutMapping("/atualizar")
     @Operation(summary = "Atualizar um usuário", description = "Atualiza um usuário existente")
     @Transactional
@@ -63,6 +64,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuario);
     }
 
+    //Testar -> http://localhost:8080/projeto-jck/usuario/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um usuário", description = "Remove um usuário cadastrado pelo UUID")
     @ApiResponses(value = {

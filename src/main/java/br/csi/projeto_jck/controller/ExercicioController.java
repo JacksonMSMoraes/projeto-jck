@@ -76,7 +76,7 @@ public class ExercicioController {
         return ResponseEntity.ok(exercicio);
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/exercicio/4
+    //Testar -> http://localhost:8080/projeto-jck/exercicio/{uuid}
     @DeleteMapping("/{uuid}")
     @Operation(summary = "Deletar um exercício", description = "Remove um exercício cadastrado pelo UUID")
     @ApiResponses(value = {
