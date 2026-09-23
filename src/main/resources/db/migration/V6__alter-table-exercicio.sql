@@ -1,0 +1,1 @@
+ALTER TABLE exercicio ADD COLUMN equipamento VARCHAR(80);

@@ -30,6 +30,7 @@ public class ExercicioService {
         Exercicio exercicioAtualizado = getExercicio(exercicio.getUuid());
         exercicioAtualizado.setNome(exercicio.getNome());
         exercicioAtualizado.setGrupoMuscular(exercicio.getGrupoMuscular());
+        exercicioAtualizado.setEquipamento(exercicio.getEquipamento());
         exercicioAtualizado.setDescricao(exercicio.getDescricao());
         this.repository.save(exercicioAtualizado);
     }
