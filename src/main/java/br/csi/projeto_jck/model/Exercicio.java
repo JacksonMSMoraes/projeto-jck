@@ -46,6 +46,12 @@ public class Exercicio {
     @Schema(description = "Grupo muscular principal trabalhado pelo exercício", example = "Posteriores de coxa")
     private String grupoMuscular;
 
+    @NotBlank(message = "Nome do equipamento é obrigatório")
+    @Size(min = 1, max = 80, message = "Nome do equipamento deve ter entre 1 e 80 caracteres")
+    @Column(nullable = false)
+    @Schema(description = "Equipamento utilizado para execução do exercício", example = "Halteres")
+    private String equipamento;
+
     @Size(max = 400, message = "Descrição deve ter no máximo 400 caracteres")
     @Schema(
             description = "Descrição detalhada de como executar o exercício corretamente (opcional)",
