@@ -99,7 +99,7 @@ erDiagram
 
 2. Configure o banco de dados em `src/main/resources/application.properties`
    ```properties
-   spring.datasource.url=jdbc:postgresql://localhost:5432/jck_db
+   spring.datasource.url=jdbc:postgresql://localhost:5432/jckdb
    spring.datasource.username=seu_usuario
    spring.datasource.password=sua_senha
    spring.jpa.hibernate.ddl-auto=update
