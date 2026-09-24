@@ -194,6 +194,6 @@ classDiagram
 
 A API sobe por padrão em `http://localhost:8080`.
 
-## 📌 Status
+##  Status
 
 Projeto em desenvolvimento, feito para fins acadêmicos.
