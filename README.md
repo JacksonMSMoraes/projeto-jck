@@ -28,6 +28,7 @@ src/main/java/br/csi/projeto_jck
 ```
 
 ##  Modelo de Dados (ER)
+Nota: este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
 
 ```mermaid
 erDiagram
@@ -80,6 +81,82 @@ erDiagram
         int descanso
         int ordem
     }
+```
+
+##  Modelo de Dados (UML)
+Nota: este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
+
+```mermaid
+classDiagram
+    class Usuario {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String email
+        -String senha
+        +cadastrar(Usuario) void
+        +deletar(UUID) void
+        +atualizar(Usuario) void
+        +getUsuario(UUID) Usuario
+    }
+ 
+    class Aluno {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String email
+        -String telefone
+        -String dataNascimento
+        -Float peso
+        -Float altura
+        +salvar(Aluno) void
+        +deletar(UUID) void
+        +atualizar(Aluno) void
+        +listar() List Aluno
+        +getAluno(UUID) Aluno
+    }
+ 
+    class Treino {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String dataCriacao
+        -String diaSemana
+        +salvar(Treino) void
+        +deletar(UUID) void
+        +atualizar(Treino) void
+        +listar() List Treino
+        +getTreino(UUID) Treino
+    }
+ 
+    class Exercicio {
+        -Long id
+        -UUID uuid
+        -String nome
+        -String grupoMuscular
+        -String descricao
+        -String equipamento
+        +salvar(Exercicio) void
+        +deletar(UUID) void
+        +atualizar(Exercicio) void
+        +listar() List Exercicio
+        +getExercicio(UUID) Exercicio
+    }
+ 
+    class TreinoExercicio {
+        -Long treinoId
+        -Long exercicioId
+        -int series
+        -int repeticoes
+        -Float carga
+        -int descanso
+        -int ordem
+    }
+ 
+    Usuario "1" --> "*" Aluno : gerencia
+    Aluno "1" --> "*" Treino : possui
+    Treino "1" --> "*" TreinoExercicio : contem
+    Exercicio "1" --> "*" TreinoExercicio : usado_em
 ```
 
 ##  Como rodar o projeto
