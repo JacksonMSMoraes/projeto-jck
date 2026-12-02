@@ -79,7 +79,6 @@ erDiagram
         int repeticoes
         float carga
         int descanso
-        int ordem
     }
 ```
 
