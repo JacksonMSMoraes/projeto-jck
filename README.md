@@ -34,8 +34,8 @@ Nota: este diagrama é uma versão preliminar e ainda está sujeito a alteraçõ
 erDiagram
     USUARIO ||--o{ ALUNO : gerencia
     ALUNO ||--o{ TREINO : possui
-    TREINO ||--o{ TREINO_EXERCICIO : contem
-    EXERCICIO ||--o{ TREINO_EXERCICIO : usado_em
+    TREINO ||--o{ TREINOEXERCICIO : contem
+    EXERCICIO ||--o{ TREINOEXERCICIO : usado_em
 
     USUARIO {
         int id PK
