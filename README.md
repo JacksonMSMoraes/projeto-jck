@@ -73,8 +73,8 @@ erDiagram
         string equipamento
     }
     TREINO_EXERCICIO {
-        int treino_id FK
-        int exercicio_id FK
+        int IdTreino FK
+        int IdExercicio FK
         int series
         int repeticoes
         float carga
