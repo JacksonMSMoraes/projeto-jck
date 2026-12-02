@@ -28,14 +28,16 @@ src/main/java/br/csi/projeto_jck
 ```
 
 ##  Modelo de Dados (ER)
-Nota: este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
+Notas:
+   1. Este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
+   2. PDF do diagrama na pasta docs.
 
 ```mermaid
 erDiagram
     USUARIO ||--o{ ALUNO : gerencia
     ALUNO ||--o{ TREINO : possui
-    TREINO ||--o{ TREINO_EXERCICIO : contem
-    EXERCICIO ||--o{ TREINO_EXERCICIO : usado_em
+    TREINO ||--o{ TREINOEXERCICIO : contem
+    EXERCICIO ||--o{ TREINOEXERCICIO : usado_em
 
     USUARIO {
         int id PK
@@ -72,19 +74,22 @@ erDiagram
         string descricao
         string equipamento
     }
-    TREINO_EXERCICIO {
+    TREINOEXERCICIO {
+        int id PK
+        uuid uuid
         int treino_id FK
         int exercicio_id FK
         int series
         int repeticoes
         float carga
         int descanso
-        int ordem
     }
 ```
 
 ##  Modelo de Dados (UML)
-Nota: este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
+Notas:
+   1. Este diagrama é uma versão preliminar e ainda está sujeito a alterações conforme o desenvolvimento avança.
+   2. PDF do diagrama na pasta docs.
 
 ```mermaid
 classDiagram
@@ -144,13 +149,14 @@ classDiagram
     }
  
     class TreinoExercicio {
-        -Long treinoId
-        -Long exercicioId
+        -Long id
+        -UUID uuid
+        -Long treino_id
+        -Long exercicio_id
         -int series
         -int repeticoes
         -Float carga
         -int descanso
-        -int ordem
     }
  
     Usuario "1" --> "*" Aluno : gerencia
