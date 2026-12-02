@@ -72,7 +72,7 @@ erDiagram
         string descricao
         string equipamento
     }
-    TREINO_EXERCICIO {
+    TREINOEXERCICIO {
         int IdTreino FK
         int IdExercicio FK
         int series
