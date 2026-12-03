@@ -49,7 +49,7 @@ erDiagram
     ALUNO {
         int id PK
         uuid uuid
-        int usuario_id FK
+        int IdUsuario FK
         string nome
         string email
         string telefone
@@ -60,8 +60,8 @@ erDiagram
     TREINO {
         int id PK
         uuid uuid
-        int aluno_id FK
-        int usuario_id FK
+        int IdAluno FK
+        int IdUsuario FK
         string nome
         string datacriacao
         string diasemana
