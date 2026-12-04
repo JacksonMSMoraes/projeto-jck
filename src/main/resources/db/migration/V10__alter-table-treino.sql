@@ -1,0 +1,3 @@
+ALTER TABLE treino ADD COLUMN aluno_id INTEGER,
+ADD CONSTRAINT fk_treino_aluno
+FOREIGN KEY (aluno_id) REFERENCES aluno(id) ON DELETE SET NULL;
