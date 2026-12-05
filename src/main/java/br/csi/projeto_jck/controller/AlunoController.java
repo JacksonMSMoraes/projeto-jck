@@ -1,15 +1,15 @@
 package br.csi.projeto_jck.controller;
 
+import br.csi.projeto_jck.dto.AlunoDTO;
 import br.csi.projeto_jck.model.Aluno;
+import br.csi.projeto_jck.model.Treino;
 import br.csi.projeto_jck.service.AlunoService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.persistence.Table;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +32,7 @@ import java.util.UUID;
 @Tag(name = "Aluno", description = "Path relacionado a operações de aluno")
 public class AlunoController {
 
-    private AlunoService service;
+    private final AlunoService service;
     public AlunoController(AlunoService service) {
         this.service = service;
     }
@@ -49,9 +49,9 @@ public class AlunoController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public ResponseEntity salvar(@RequestBody @Valid Aluno aluno, UriComponentsBuilder uriBuilder) {
-        this.service.salvar(aluno);
-        URI uri = uriBuilder.path("/aluno/{id}").buildAndExpand(aluno.getId()).toUri();
+    public ResponseEntity<Aluno> salvar(@RequestBody @Valid AlunoDTO dto, UriComponentsBuilder uriBuilder) {
+        Aluno aluno = this.service.salvar(dto);
+        URI uri = uriBuilder.path("/aluno/{uuid}").buildAndExpand(aluno.getUuid()).toUri();
         return ResponseEntity.created(uri).body(aluno);
     }
 
@@ -65,8 +65,8 @@ public class AlunoController {
         return this.service.listar();
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/aluno/atualizar
-    @PutMapping("/atualizar")
+    //Testar -> http://localhost:8080/projeto-jck/aluno/atualizar/{uuid}
+    @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar um aluno", description = "Atualiza um aluno existente")
     @Transactional
     @ApiResponses(value = {
@@ -74,8 +74,8 @@ public class AlunoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody @Valid Aluno aluno) {
-        this.service.atualizar(aluno);
+    public ResponseEntity<Aluno> atualizar(@PathVariable UUID uuid, @RequestBody @Valid AlunoDTO dto) {
+        Aluno aluno = this.service.atualizar(uuid, dto);
         return ResponseEntity.ok(aluno);
     }
 
@@ -87,7 +87,7 @@ public class AlunoController {
             @ApiResponse(responseCode = "204", description = "Aluno deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado", content = @Content)
     })
-    public ResponseEntity deletar(@PathVariable UUID uuid) {
+    public ResponseEntity<Treino> deletar(@PathVariable UUID uuid) {
         this.service.deletar(uuid);
         return ResponseEntity.noContent().build();
     }

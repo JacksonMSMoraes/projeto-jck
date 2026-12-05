@@ -1,5 +1,6 @@
 package br.csi.projeto_jck.controller;
 
+import br.csi.projeto_jck.dto.TreinoDTO;
 import br.csi.projeto_jck.model.Treino;
 import br.csi.projeto_jck.service.TreinoService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -47,9 +48,9 @@ public class TreinoController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public ResponseEntity salvar(@RequestBody @Valid Treino treino, UriComponentsBuilder uriBuilder) {
-        this.service.salvar(treino);
-        URI uri = uriBuilder.path("/treino/{id}").buildAndExpand(treino.getId()).toUri();
+    public ResponseEntity<Treino> salvar(@RequestBody @Valid TreinoDTO dto, UriComponentsBuilder uriBuilder) {
+        Treino treino = this.service.salvar(dto);
+        URI uri = uriBuilder.path("/treino/{uuid}").buildAndExpand(treino.getUuid()).toUri();
         return ResponseEntity.created(uri).body(treino);
     }
 
@@ -63,8 +64,8 @@ public class TreinoController {
         return this.service.listar();
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/treino/atualizar
-    @PutMapping("/atualizar")
+    //Testar -> http://localhost:8080/projeto-jck/treino/atualizar/{uuid}
+    @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar um treino", description = "Atualiza um treino existente")
     @Transactional
     @ApiResponses(value = {
@@ -72,8 +73,8 @@ public class TreinoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Treino não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody @Valid Treino treino) {
-        this.service.atualizar(treino);
+    public ResponseEntity<Treino> atualizar(@PathVariable UUID uuid, @RequestBody @Valid TreinoDTO dto) {
+        Treino treino = this.service.atualizar(uuid, dto);
         return ResponseEntity.ok(treino);
     }
 
@@ -85,7 +86,7 @@ public class TreinoController {
             @ApiResponse(responseCode = "204", description = "Treino deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Treino não encontrado", content = @Content)
     })
-    public ResponseEntity deletar(@PathVariable UUID uuid) {
+    public ResponseEntity<Treino> deletar(@PathVariable UUID uuid) {
         this.service.deletar(uuid);
         return ResponseEntity.noContent().build();
     }

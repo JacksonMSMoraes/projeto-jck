@@ -1,5 +1,6 @@
 package br.csi.projeto_jck.controller;
 
+import br.csi.projeto_jck.dto.UsuarioDTO;
 import br.csi.projeto_jck.model.Usuario;
 import br.csi.projeto_jck.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,14 +29,14 @@ import java.util.UUID;
 @Tag(name = "Usuário", description = "Path relacionado a operações de usuário")
 public class UsuarioController {
 
-    private UsuarioService service;
+    private final UsuarioService service;
     public UsuarioController(UsuarioService service) {
         this.service = service;
     }
 
     //Testar -> http://localhost:8080/projeto-jck/usuario/cadastrar
     @PostMapping("/cadastrar")
-    @Operation(summary = "Cadastrar um novo usuário", description = "Cadastro de um novo usuário")
+    @Operation(summary = "Cadastrar usuário", description = "Cadastro de um novo usuário")
     @Transactional
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Usuário cadastrado com sucesso",
@@ -45,14 +46,15 @@ public class UsuarioController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public ResponseEntity cadastrar(@RequestBody @Valid Usuario usuario, UriComponentsBuilder uriBuilder) {
-        this.service.cadastrar(usuario);
-        URI uri = uriBuilder.path("/usuario/{id}").buildAndExpand(usuario.getId()).toUri();
+    public ResponseEntity<Usuario> cadastrar(@RequestBody @Valid UsuarioDTO dto, UriComponentsBuilder uriBuilder) {
+        Usuario usuario = this.service.cadastrar(dto);
+
+        URI uri = uriBuilder.path("/usuario/{uuid}").buildAndExpand(usuario.getUuid()).toUri();
         return ResponseEntity.created(uri).body(usuario);
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/usuario/atualizar
-    @PutMapping("/atualizar")
+    //Testar -> http://localhost:8080/projeto-jck/usuario/atualizar/{uuid}
+    @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar um usuário", description = "Atualiza um usuário existente")
     @Transactional
     @ApiResponses(value = {
@@ -60,8 +62,8 @@ public class UsuarioController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody @Valid Usuario usuario) {
-        this.service.atualizar(usuario);
+    public ResponseEntity<Usuario> atualizar(@PathVariable UUID uuid, @RequestBody @Valid UsuarioDTO dto) {
+        Usuario usuario = this.service.atualizar(uuid, dto);
         return ResponseEntity.ok(usuario);
     }
 

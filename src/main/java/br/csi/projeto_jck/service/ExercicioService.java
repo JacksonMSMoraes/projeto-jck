@@ -1,5 +1,6 @@
 package br.csi.projeto_jck.service;
 
+import br.csi.projeto_jck.dto.ExercicioDTO;
 import br.csi.projeto_jck.model.Exercicio;
 import br.csi.projeto_jck.model.ExercicioRepository;
 import org.springframework.stereotype.Service;
@@ -17,22 +18,29 @@ public class ExercicioService {
         this.repository = repository;
     }
 
-    public void salvar(Exercicio exercicio) {
+    public Exercicio salvar(ExercicioDTO dto) {
+        Exercicio exercicio = new Exercicio();
+
         exercicio.setUuid(UUID.randomUUID());
-        this.repository.save(exercicio);
+        exercicio.setNome(dto.nome());
+        exercicio.setGrupoMuscular(dto.grupoMuscular());
+        exercicio.setEquipamento(dto.equipamento());
+        exercicio.setDescricao(dto.descricao());
+        return this.repository.save(exercicio);
     }
 
     public void deletar(UUID uuid) {
         this.repository.delete(getExercicio(uuid));
     }
 
-    public void atualizar(Exercicio exercicio) {
-        Exercicio exercicioAtualizado = getExercicio(exercicio.getUuid());
-        exercicioAtualizado.setNome(exercicio.getNome());
-        exercicioAtualizado.setGrupoMuscular(exercicio.getGrupoMuscular());
-        exercicioAtualizado.setEquipamento(exercicio.getEquipamento());
-        exercicioAtualizado.setDescricao(exercicio.getDescricao());
-        this.repository.save(exercicioAtualizado);
+    public Exercicio atualizar(UUID uuid, ExercicioDTO dto) {
+        Exercicio exercicio = getExercicio(uuid);
+
+        exercicio.setNome(dto.nome());
+        exercicio.setGrupoMuscular(dto.grupoMuscular());
+        exercicio.setEquipamento(dto.equipamento());
+        exercicio.setDescricao(dto.descricao());
+        return this.repository.save(exercicio);
     }
 
     public List<Exercicio> listar() {

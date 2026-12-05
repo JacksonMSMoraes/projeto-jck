@@ -1,7 +1,9 @@
 package br.csi.projeto_jck.service;
 
+import br.csi.projeto_jck.dto.UsuarioDTO;
 import br.csi.projeto_jck.model.Usuario;
 import br.csi.projeto_jck.model.UsuarioRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.NoSuchElementException;
@@ -16,21 +18,25 @@ public class UsuarioService {
         this.repository = repository;
     }
 
-    public void cadastrar(Usuario usuario) {
-        usuario.setUuid(UUID.randomUUID());
-        this.repository.save(usuario);
+    public Usuario cadastrar(UsuarioDTO dto) {
+        Usuario usuario = new Usuario();
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email());
+        usuario.setSenha(new BCryptPasswordEncoder().encode(dto.senha()));
+        return this.repository.save(usuario);
     }
 
     public void deletar(UUID uuid) {
         this.repository.delete(getUsuario(uuid));
     }
 
-    public void atualizar(Usuario usuario) {
-        Usuario usuarioAtualizado = getUsuario(usuario.getUuid());
-        usuarioAtualizado.setNome(usuario.getNome());
-        usuarioAtualizado.setEmail(usuario.getEmail());
-        usuarioAtualizado.setSenha(usuario.getSenha());
-        this.repository.save(usuarioAtualizado);
+    public Usuario atualizar(UUID uuid, UsuarioDTO dto) {
+        Usuario usuario = getUsuario(uuid);
+
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email());
+        usuario.setSenha(dto.senha());
+        return this.repository.save(usuario);
     }
 
     public Usuario getUsuario(UUID uuid) {
