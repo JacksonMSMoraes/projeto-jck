@@ -23,6 +23,7 @@ public class UsuarioService {
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email());
         usuario.setSenha(new BCryptPasswordEncoder().encode(dto.senha()));
+        usuario.setRole(dto.role());
         return this.repository.save(usuario);
     }
 
@@ -36,6 +37,7 @@ public class UsuarioService {
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email());
         usuario.setSenha(dto.senha());
+        usuario.setRole(dto.role());
         return this.repository.save(usuario);
     }
 

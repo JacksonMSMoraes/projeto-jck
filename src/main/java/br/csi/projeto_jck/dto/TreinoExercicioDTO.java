@@ -9,6 +9,5 @@ public record TreinoExercicioDTO(
         Integer repeticoes,
         Float carga,
         Integer descanso
-
 ) {
 }

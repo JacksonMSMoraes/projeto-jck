@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +14,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -64,6 +67,10 @@ public class Usuario implements UserDetails {
     @Schema(description = "Senha do usuário", example = "senha@123")
     private String senha;
 
+    @NotNull(message = "Papel é obrigatório")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Schema(description = "Papel do Usuário", example = "ADMIN")
     private UsuarioRole role;
 
     @OneToMany(mappedBy = "usuario")
