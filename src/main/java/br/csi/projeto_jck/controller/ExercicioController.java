@@ -1,6 +1,8 @@
 package br.csi.projeto_jck.controller;
 
+import br.csi.projeto_jck.dto.ExercicioDTO;
 import br.csi.projeto_jck.model.Exercicio;
+import br.csi.projeto_jck.model.Treino;
 import br.csi.projeto_jck.service.ExercicioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -30,7 +32,7 @@ import java.util.UUID;
 @Tag(name = "Exercício", description = "Path relacionado a operações de Exercício")
 public class ExercicioController {
 
-    private ExercicioService service;
+    private final ExercicioService service;
     public ExercicioController(ExercicioService service) {
         this.service = service;
     }
@@ -47,9 +49,12 @@ public class ExercicioController {
             ),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public ResponseEntity salvar(@RequestBody @Valid Exercicio exercicio, UriComponentsBuilder uriBuilder) {
-        this.service.salvar(exercicio);
-        URI uri = uriBuilder.path("/exercicio/{id}").buildAndExpand(exercicio.getId()).toUri();
+    public ResponseEntity<Exercicio> salvar(
+            @RequestBody @Valid ExercicioDTO dto,
+            UriComponentsBuilder uriBuilder) {
+
+        Exercicio exercicio = this.service.salvar(dto);
+        URI uri = uriBuilder.path("/exercicio/{uuid}").buildAndExpand(exercicio.getUuid()).toUri();
         return ResponseEntity.created(uri).body(exercicio);
     }
 
@@ -63,8 +68,8 @@ public class ExercicioController {
         return this.service.listar();
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/exercicio/atualizar
-    @PutMapping("/atualizar")
+    //Testar -> http://localhost:8080/projeto-jck/exercicio/atualizar/{uuid}
+    @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar um exercício", description = "Atualiza um exercício existente")
     @Transactional
     @ApiResponses(value = {
@@ -72,8 +77,11 @@ public class ExercicioController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
             @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
     })
-    public ResponseEntity atualizar(@RequestBody @Valid Exercicio exercicio) {
-        this.service.atualizar(exercicio);
+    public ResponseEntity<Exercicio> atualizar(
+            @PathVariable UUID uuid,
+            @RequestBody @Valid ExercicioDTO dto) {
+
+        Exercicio exercicio = this.service.atualizar(uuid, dto);
         return ResponseEntity.ok(exercicio);
     }
 
@@ -85,7 +93,7 @@ public class ExercicioController {
             @ApiResponse(responseCode = "204", description = "Exercício deletado com sucesso"),
             @ApiResponse(responseCode = "404", description = "Exercício não encontrado", content = @Content)
     })
-    public ResponseEntity deletar(@PathVariable UUID uuid) {
+    public ResponseEntity<Treino> deletar(@PathVariable UUID uuid) {
         this.service.deletar(uuid);
         return ResponseEntity.noContent().build();
     }

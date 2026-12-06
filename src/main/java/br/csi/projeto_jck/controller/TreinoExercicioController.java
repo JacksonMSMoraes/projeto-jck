@@ -1,5 +1,6 @@
 package br.csi.projeto_jck.controller;
 
+import br.csi.projeto_jck.dto.TreinoExercicioDTO;
 import br.csi.projeto_jck.model.TreinoExercicio;
 import br.csi.projeto_jck.service.TreinoExercicioService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -47,13 +48,14 @@ public class TreinoExercicioController {
                             schema = @Schema(implementation = TreinoExercicio.class)
                     )
             ),
-            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
+            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Treino ou exercício não encontrado", content = @Content)
     })
     public ResponseEntity<TreinoExercicio> salvar(
-            @RequestBody @Valid TreinoExercicio treinoExercicio,
+            @RequestBody @Valid TreinoExercicioDTO dto,
             UriComponentsBuilder uriBuilder) {
 
-        this.service.salvar(treinoExercicio);
+        TreinoExercicio treinoExercicio = this.service.salvar(dto);
 
         URI uri = uriBuilder.path("/treinoexercicio/{uuid}")
                 .buildAndExpand(treinoExercicio.getUuid()).toUri();
@@ -72,8 +74,8 @@ public class TreinoExercicioController {
         return this.service.listar();
     }
 
-    // Testar -> http://localhost:8080/projeto-jck/treinoexercicio/atualizar
-    @PutMapping("/atualizar")
+    // Testar -> http://localhost:8080/projeto-jck/treinoexercicio/atualizar/{uuid}
+    @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar exercício do treino",
             description = "Atualiza as informações de um exercício associado a um treino")
     @Transactional
@@ -83,10 +85,10 @@ public class TreinoExercicioController {
             @ApiResponse(responseCode = "404", description = "Associação não encontrada", content = @Content)
     })
     public ResponseEntity<TreinoExercicio> atualizar(
-            @RequestBody @Valid TreinoExercicio treinoExercicio) {
+            @PathVariable UUID uuid,
+            @RequestBody @Valid TreinoExercicioDTO dto) {
 
-        this.service.atualizar(treinoExercicio);
-
+        TreinoExercicio treinoExercicio = this.service.atualizar(uuid, dto);
         return ResponseEntity.ok(treinoExercicio);
     }
 
@@ -100,9 +102,7 @@ public class TreinoExercicioController {
             @ApiResponse(responseCode = "404", description = "Associação não encontrada", content = @Content)
     })
     public ResponseEntity<Void> deletar(@PathVariable UUID uuid) {
-
         this.service.deletar(uuid);
-
         return ResponseEntity.noContent().build();
     }
 }

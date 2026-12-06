@@ -1,5 +1,8 @@
 package br.csi.projeto_jck.service;
 
+import br.csi.projeto_jck.dto.TreinoDTO;
+import br.csi.projeto_jck.model.Aluno;
+import br.csi.projeto_jck.model.AlunoRepository;
 import br.csi.projeto_jck.model.Treino;
 import br.csi.projeto_jck.model.TreinoRepository;
 import org.springframework.stereotype.Service;
@@ -12,26 +15,40 @@ import java.util.UUID;
 public class TreinoService {
 
     private final TreinoRepository repository;
+    private final AlunoRepository alunoRepository;
 
-    private TreinoService(TreinoRepository repository){
+    private TreinoService(TreinoRepository repository, AlunoRepository alunoRepository){
         this.repository = repository;
+        this.alunoRepository = alunoRepository;
     }
 
-    public void salvar(Treino treino) {
-        treino.setUuid(UUID.randomUUID());
-        this.repository.save(treino);
+    public Treino salvar(TreinoDTO dto) {
+        Aluno aluno = this.alunoRepository.findByUuid(dto.alunoUuid())
+                .orElseThrow(() -> new NoSuchElementException("Aluno não encontrado"));
+
+        Treino treino = new Treino();
+        treino.setNome(dto.nome());
+        treino.setDataCriacao(dto.dataCriacao());
+        treino.setDiaSemana(dto.diaSemana());
+        treino.setAluno(aluno);
+        return this.repository.save(treino);
     }
 
     public void deletar(UUID uuid) {
         this.repository.delete(getTreino(uuid));
     }
 
-    public void atualizar(Treino treino) {
-        Treino treinoAtualizado = getTreino(treino.getUuid());
-        treinoAtualizado.setNome(treino.getNome());
-        treinoAtualizado.setDataCriacao(treino.getDataCriacao());
-        treinoAtualizado.setDiaSemana(treino.getDiaSemana());
-        this.repository.save(treinoAtualizado);
+    public Treino atualizar(UUID uuid, TreinoDTO dto) {
+        Aluno aluno = this.alunoRepository.findByUuid(dto.alunoUuid())
+                .orElseThrow(() -> new NoSuchElementException("Aluno não encontrado"));
+
+        Treino treino = getTreino(uuid);
+
+        treino.setNome(dto.nome());
+        treino.setDataCriacao(dto.dataCriacao());
+        treino.setDiaSemana(dto.diaSemana());
+        treino.setAluno(aluno);
+        return this.repository.save(treino);
     }
 
     public List<Treino> listar(){
