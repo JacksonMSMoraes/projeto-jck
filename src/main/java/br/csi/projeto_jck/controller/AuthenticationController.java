@@ -6,6 +6,7 @@ import br.csi.projeto_jck.dto.RegisterDTO;
 import br.csi.projeto_jck.model.Usuario;
 import br.csi.projeto_jck.model.UsuarioRepository;
 import br.csi.projeto_jck.service.TokenService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/auth")
+@Tag(name = "Authentication", description = "Path relacionado a operações de login e cadastro de Usuario")
 public class AuthenticationController {
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -37,6 +39,7 @@ public class AuthenticationController {
         return ResponseEntity.ok(new LoginResponseDTO(token));
     }
 
+    // http://localhost:8080/projeto-jck/auth/register
     @PostMapping("/register")
     public ResponseEntity register(@RequestBody @Valid RegisterDTO dto) {
         if(this.repository.findByEmail(dto.email()) != null) {
