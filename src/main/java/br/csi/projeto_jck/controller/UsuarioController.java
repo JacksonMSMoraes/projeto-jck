@@ -34,25 +34,6 @@ public class UsuarioController {
         this.service = service;
     }
 
-    //Testar -> http://localhost:8080/projeto-jck/usuario/cadastrar
-    @PostMapping("/cadastrar")
-    @Operation(summary = "Cadastrar usuário", description = "Cadastro de um novo usuário")
-    @Transactional
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Usuário cadastrado com sucesso",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = Usuario.class)
-                    )
-            ),
-            @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
-    })
-    public ResponseEntity<Usuario> cadastrar(@RequestBody @Valid UsuarioDTO dto, UriComponentsBuilder uriBuilder) {
-        Usuario usuario = this.service.cadastrar(dto);
-
-        URI uri = uriBuilder.path("/usuario/{uuid}").buildAndExpand(usuario.getUuid()).toUri();
-        return ResponseEntity.created(uri).body(usuario);
-    }
-
     //Testar -> http://localhost:8080/projeto-jck/usuario/atualizar/{uuid}
     @PutMapping("/atualizar/{uuid}")
     @Operation(summary = "Atualizar um usuário", description = "Atualiza um usuário existente")
