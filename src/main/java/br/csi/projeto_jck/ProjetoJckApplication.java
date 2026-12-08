@@ -8,10 +8,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @OpenAPIDefinition(
 		info = @Info(
-				title = "API Exemplo",
+				title = "API JCK",
 				version = "1.0",
-				description = "Documentação da API Exemplo",
-				contact = @Contact(name = "Suporte", email = "suporte@exemplo.com")
+				description = "Documentação da API JCK",
+				contact = @Contact(name = "Suporte", email = "suporteJCK@exemplo.com")
 		)
 )
 @SpringBootApplication
